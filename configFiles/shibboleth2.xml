@@ -41,15 +41,31 @@
     To customize behavior for specific resources on IIS, use the XML syntax below.
     Apache users should rely on web server options/commands in most cases, and can remove the
     RequestMapper element.
+	
+	RequestMapper tells Shibboleth which incoming HTTP requests should be protected by SAML authentication.
     -->
+	
+	
     <RequestMapper type="Native">
 		<RequestMap>
+		
+			<!-- IIS Website 1: ShibbolethDemo -->
 			<Host
 				name="localhost"
 				scheme="http"
 				port="8088"
 				authType="shibboleth"
 				requireSession="true"/>
+		
+			<!-- IIS Website 2: LegacySpringApp -->
+			<Host
+				name="localhost"
+				scheme="http"
+				port="8089"
+				authType="shibboleth"
+				requireSession="false"/>
+		
+		
 		</RequestMap>
 	</RequestMapper>
 

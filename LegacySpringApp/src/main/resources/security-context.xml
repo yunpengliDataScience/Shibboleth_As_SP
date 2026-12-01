@@ -116,8 +116,17 @@
       the entry point handles unauthenticated access; the access-denied handler
       handles authenticated users lacking a required role.
     -->
+    <!-- 
     <bean id="forbiddenEntryPoint"
           class="org.springframework.security.web.authentication.Http403ForbiddenEntryPoint" />
+    -->
+        
+    <!--
+    Redirect unauthenticated users to the
+    custom SAML login landing page.
+	-->
+	<bean id="samlLoginEntryPoint"
+	      class="org.dragon.yunpeng.legacy.security.SamlLoginEntryPoint"/>
 
     <!--
       STEP 6: AUTHORIZE REQUESTS AND INSTALL THE PRE-AUTH FILTER
@@ -135,9 +144,12 @@
       the servlet container; embedded Tomcat must have that registration too.
     -->
     <security:http use-expressions="true"
-                   entry-point-ref="forbiddenEntryPoint"
+                   entry-point-ref="samlLoginEntryPoint"
                    create-session="stateless">
 
+		<!-- Allow anonymous access to the custom login landing page -->
+		<security:intercept-url pattern="/login.html" access="permitAll"/>
+    
         <!-- Allow the access-denied view to render without an authorization loop. -->
         <security:intercept-url pattern="/access-denied" access="permitAll" />
 

@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Legacy Spring Application | Login</title>
+
+    <style>
+
+        /* Global page settings */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #0f172a,
+                #1e3a5f,
+                #2563a0
+            );
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+
+        /* Main login card */
+        .login-card {
+            background-color: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 40px 32px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        /* Security icon */
+        .logo {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 24px;
+            background-color: #eaf1fb;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .portal-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #64748b;
+        }
+
+        h1 {
+            font-size: 26px;
+            line-height: 1.3;
+            color: #172b49;
+            margin: 12px 0;
+        }
+
+        .description {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #64748b;
+            margin: 16px 0 30px;
+        }
+
+        /* SSO login button */
+        .login-button {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            background-color: #1e40af;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background-color 0.2s,
+                        transform 0.2s,
+                        box-shadow 0.2s;
+        }
+
+        .login-button:hover {
+            background-color: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(30, 64, 175, 0.25);
+        }
+
+        .login-button:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 4px;
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .security-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .technology {
+            font-size: 11px;
+        }
+
+        .footer {
+            margin-top: 24px;
+            color: #cbd5e1;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* Responsive mobile layout */
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 32px 24px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="login-card">
+
+        <!-- Security shield icon -->
+        <div class="logo">
+
+            <svg width="38"
+                 height="38"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="#1e40af"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                <path d="m9 12 2 2 4-4"/>
+
+            </svg>
+
+        </div>
+
+        <div class="portal-label">
+            ENTERPRISE PORTAL
+        </div>
+
+        <h1>Legacy Spring Application</h1>
+
+        <p class="description">
+            Welcome! Please sign in using your
+            organizational account to continue.
+        </p>
+
+        <!-- Initiate Shibboleth SAML authentication -->
+        <a id="ssoLogin"
+           class="login-button"
+           href="/Shibboleth.sso/Login">
+
+            Sign in with SSO &nbsp; &rarr;
+
+        </a>
+
+        <div class="security-info">
+
+            <p>Secure Single Sign-On</p>
+
+            <p class="technology">
+                Powered by Shibboleth &amp; SAML 2.0
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        Legacy Spring Application | Enterprise Services
+    </footer>
+
+    <script>
+
+        /*
+         * Retrieve the public IIS website origin.
+         *
+         * Example:
+         * http://localhost:8089
+         *
+         * No hard-coded hostname or port is required.
+         */
+        const baseUrl = window.location.origin;
+
+        /*
+         * Specify the destination after successful
+         * SAML authentication.
+         *
+         * "/" represents the public application root.
+         */
+        const targetUrl = baseUrl + "/";
+
+        /*
+         * Generate the Shibboleth login handler URL.
+         *
+         * Encode the target URL so that it can safely
+         * be passed as a query parameter.
+         */
+        const loginUrl =
+            "/Shibboleth.sso/Login?target=" +
+            encodeURIComponent(targetUrl);
+
+        /*
+         * Assign the generated URL to the login button.
+         */
+        document.getElementById("ssoLogin").href = loginUrl;
+
+    </script>
+
+</body>
+
+</html>

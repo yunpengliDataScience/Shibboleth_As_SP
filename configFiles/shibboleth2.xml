@@ -58,6 +58,10 @@
 				requireSession="true"/>
 		
 			<!-- IIS Website 2: LegacySpringApp -->
+			<!-- requireSession="false" means authentication is not mandatory at the Shibboleth layer. 
+				It does not mean authentication is disabled. It allows request to reach Spring security first.
+				Spring security's SamlLoginEntryPoint, which deals with unauthenticated requests, will forward
+				requests to landing login page. -->
 			<Host
 				name="localhost"
 				scheme="http"
